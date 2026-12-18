@@ -2,6 +2,8 @@
 
 > **Đồ án Môn học: Lập Trình Di Động**
 > Ứng dụng trò chơi tương tác điều khiển **100% bằng biểu cảm khuôn mặt thời gian thực** trên nền tảng Android, xây dựng bằng **Flutter**, **Android CameraX** và trí tuệ nhân tạo **Google ML Kit Face Detection** xử lý trực tiếp trên thiết bị (*On-device AI* — không cần kết nối Internet, độ trễ cực thấp, hiển thị đồ họa Filter AR mượt **60 FPS**).
+>
+> 🌐 **Website Giới thiệu & Mô phỏng AR Trực tuyến (Nhánh `gh-pages`):** [https://sangneko.github.io/LTDD/](https://sangneko.github.io/LTDD/)
 
 ---
 
