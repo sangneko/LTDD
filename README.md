@@ -4,6 +4,16 @@
 
 ---
 
+## 👥 Thành viên thực hiện — Nhóm 6
+
+| STT | Mã số sinh viên | Họ và tên | Nhóm |
+| :---: | :---: | :--- | :---: |
+| 1 | `2380600235` | **Trần Minh Chiến** | 6 |
+| 2 | `2380600368` | **Nguyễn Tuấn Bảo Duy** | 6 |
+| 3 | `2380601900` | **Nguyễn Thái Sang** | 6 |
+
+---
+
 ## ✨ Tính năng nổi bật
 
 - **🪞 Camera Full màn hình & Hiệu ứng soi gương chuẩn**: Tự động đồng bộ chiều gương tự nhiên (nghiêng/quay sang trái → hình trên màn hình sang trái).
