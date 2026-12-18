@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thử Thách Biểu Cảm AR — Báo Cáo Đồ Án Nhóm 6 (Flutter &amp; Google ML Kit)</title>
+  <meta name="description" content="Trang giới thiệu và thuyết trình đồ án Lập Trình Di Động: Game tương tác nhận diện biểu cảm khuôn mặt thời gian thực 60 FPS với Flutter, CameraX & Google ML Kit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">AR</span>
+        <span>Thử Thách Biểu Cảm <small style="color: var(--cyan); font-weight: 700;">• Nhóm 6</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#tong-quan">Tổng quan</a></li>
+        <li><a href="#ar-filters">5 Filter AR</a></li>
+        <li><a href="#bieu-cam">7 Biểu cảm AI</a></li>
+        <li><a href="#kien-truc">Kiến trúc 60FPS</a></li>
+        <li><a href="#gameplay">Gameplay</a></li>
+        <li><a href="#cai-dat">Chạy App</a></li>
+        <li><a href="#nhom-6">Nhóm 6</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="fullscreenBtn" class="btn btn-ghost btn-sm" title="Bật toàn màn hình để thuyết trình">
+          🖥️ Thuyết trình
+        </button>
+        <a href="https://github.com/sangneko/LTDD/tree/main" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          &lt;/&gt; Source Code
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO + INTERACTIVE AR SIMULATOR ================= -->
+  <main id="top">
+    <section class="hero" style="border-top: none;">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-tag">✨ Đồ Án Lập Trình Di Động • Nhóm 6</div>
+          <h1>
+            Thử Thách <span class="gradient-text">Biểu Cảm AR</span><br />
+            Thời Gian Thực 60 FPS
+          </h1>
+          <p class="hero-desc">
+            Ứng dụng trò chơi tương tác không chạm trên Android — điều khiển hoàn toàn bằng <strong>nụ cười, ánh mắt và chuyển động nghiêng đầu</strong> thông qua <strong>Flutter</strong>, <strong>CameraX</strong> và <strong>Google ML Kit Face Detection</strong> chạy trực tiếp trên thiết bị (On-device AI).
+          </p>
+          <div class="hero-ctas">
+            <a href="#kien-truc" class="btn btn-primary">⚡ Khám phá Kiến trúc 60 FPS</a>
+            <a href="#cai-dat" class="btn btn-ghost">🚀 Hướng dẫn Cài đặt A → Z</a>
+            <a href="https://github.com/sangneko/LTDD" target="_blank" rel="noopener" class="btn btn-ghost">📦 GitHub Repository</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-num">60 FPS</span>
+              <span class="stat-label">VSync AR Ticker</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">7</span>
+              <span class="stat-label">Thử thách Cơ mặt</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">5</span>
+              <span class="stat-label">Chế độ Filter AR</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Offline On-Device AI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE INTERACTIVE PHONE SIMULATOR -->
+        <div class="sim-wrapper">
+          <div class="phone-frame" id="phoneFrame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="hud-top">
+                <div class="hud-pill">
+                  <span id="simScore">Điểm: 40</span>
+                  <span class="hud-combo" id="simCombo">🔥x3</span>
+                  <span class="hud-fps" id="simFps">60 FPS</span>
+                </div>
+                <div class="hud-pill">
+                  <span>❤️❤️❤️</span>
+                  <span>⚙️</span>
+                </div>
+              </div>
+
+              <div class="hud-challenge" id="simChallengeBox">
+                <div class="hud-challenge-title">
+                  <span id="simTargetIcon">😄</span>
+                  <span id="simTargetLabel">Cười thật tươi!</span>
+                </div>
+                <div class="hud-progress-row">
+                  <span class="hud-timer" id="simTimer">4s</span>
+                  <div class="hud-bar-bg">
+                    <div class="hud-bar-fill" id="simBarFill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ar-stage">
+                <canvas id="arCanvas" width="260" height="280"></canvas>
+              </div>
+
+              <div class="hud-bottom">
+                <div class="hud-pill">
+                  <span id="simStatus">Trạng thái: Đang cười tươi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Controls for Presentation Demo -->
+          <div class="sim-controls">
+            <div class="sim-control-label">🎨 Bấm đổi thử Filter AR (Mô phỏng trực tiếp 60 FPS):</div>
+            <div class="chip-row" id="filterChips">
+              <button class="chip-btn active" data-filter="glasses">😎 Kính Cyber</button>
+              <button class="chip-btn" data-filter="crown">👑 Vương miện</button>
+              <button class="chip-btn" data-filter="cat">🐱 Mèo Neon</button>
+              <button class="chip-btn" data-filter="hud">🎯 Khung AI</button>
+              <button class="chip-btn" data-filter="none">🚫 Tắt</button>
+            </div>
+            <div class="sim-control-label">🎭 Bấm giả lập Biểu cảm Khuôn mặt:</div>
+            <div class="chip-row" id="expChips">
+              <button class="chip-btn active-exp" data-exp="smile">😄 Cười tươi</button>
+              <button class="chip-btn" data-exp="winkLeft">😉 Nháy trái</button>
+              <button class="chip-btn" data-exp="winkRight">😜 Nháy phải</button>
+              <button class="chip-btn" data-exp="blink">👁️ Chớp mắt</button>
+              <button class="chip-btn" data-exp="tiltLeft">↩️ Nghiêng trái</button>
+              <button class="chip-btn" data-exp="tiltRight">↪️ Nghiêng phải</button>
+              <button class="chip-btn" data-exp="neutral">😐 Mặt lạnh</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 1. TỔNG QUAN & ĐỘNG LỰC ================= -->
+    <section id="tong-quan">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill-tag">01 • Tổng quan đề tài</div>
+          <h2>Ý tưởng &amp; Giá trị Cốt lõi của Đồ án</h2>
+          <p>Lấy cảm hứng từ xu hướng Camera Gaming tương tác AR hiện đại, dự án biến chiếc điện thoại Android thành một máy chơi game nhận diện khuôn mặt không chạm tốc độ cao.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-icon">🙌</div>
+            <h3>Điều khiển Không chạm</h3>
+            <p>Loại bỏ hoàn toàn nút bấm truyền thống trong ván đấu. Mọi tương tác được điều khiển trực tiếp qua cơ mắt, khuôn miệng và góc nghiêng đầu.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>100% On-Device AI</h3>
+            <p>Xử lý nhận diện bằng Google ML Kit ngay trên CPU/NPU điện thoại, không gửi ảnh lên máy chủ, hoạt động offline hoàn toàn và bảo mật quyền riêng tư.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🪞</div>
+            <h3>Hình học Gương chuẩn</h3>
+            <p>Tự động đồng bộ phép lật ngang Camera trước &amp; ánh xạ Landmark mắt thật: nghiêng/nháy bên trái ngoài đời khớp đúng bên trái màn hình.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Đồ họa Vector 60 FPS</h3>
+            <p>Toàn bộ kính râm, vương miện, tai mèo được vẽ bằng vector trên Flutter <code>CustomPainter</code>, dung lượng siêu nhẹ dưới 90KB mã nguồn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. HỆ THỐNG 5 FILTER AR ================= -->
+    <section id="ar-filters">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill-tag">02 • Đồ họa CustomPainter</div>
+          <h2>5 Chế độ Lớp phủ Filter AR Thời gian thực</h2>
+          <p>Bám sát vào tọa độ 2 mắt thật (<code>FaceLandmarkType.leftEye / rightEye</code>) và đỉnh mũi (<code>noseBase</code>), tự động co giãn theo khoảng cách xa gần và xoay mượt theo độ nghiêng đầu.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">😎</div>
+            <h3>1. Kính Cyber (Cyber Glasses)</h3>
+            <p>Gắn chính xác lên sống mũi và tâm 2 mắt. Điểm đặc biệt: <strong>tròng kính bên trái/phải tự động dẹt lại thành nét nháy</strong> đồng bộ thời gian thực khi người chơi nháy mắt.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">👑</div>
+            <h3>2. Vương miện Hoàng gia</h3>
+            <p>Vương miện vàng 3 đỉnh đính ngọc đổi màu theo màu chủ đề của thử thách hiện tại, lơ lửng phía trên trán với hiệu ứng nhịp thở sin mượt ở 60 FPS.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🐱</div>
+            <h3>3. Mèo Neon (Interactive Cat)</h3>
+            <p>Đôi tai mèo hồng phát sáng trên đỉnh đầu kết hợp mũi mèo tam giác và 6 sợi ria mèo trên má <strong>tự động xòe rộng ra theo xác suất cười</strong> của người chơi.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3>4. Khung AI Sci-Fi + Cột đo Cười</h3>
+            <p>4 góc khóa mục tiêu co giãn mềm mại theo nhịp thở, đi kèm thanh đo năng lượng hiển thị trực quan phần trăm mức độ cười dọc theo khung mặt.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🚫</div>
+            <h3>5. Chế độ Tắt Filter</h3>
+            <p>Ẩn toàn bộ lớp vẽ AR trên Canvas để người chơi trải nghiệm khung hình camera toàn màn hình thuần túy khi đua điểm tốc độ cao.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔄</div>
+            <h3>Xem trước Trực tiếp (Live Preview)</h3>
+            <p>Người chơi có thể đổi qua lại cả 5 Filter ngay trong bảng <strong>⚙️ Cài đặt</strong> giữa trận đấu và ngắm hiệu ứng thay đổi tức thì phía sau lớp kính mờ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. THUẬT TOÁN 7 BIỂU CẢM AI ================= -->
+    <section id="bieu-cam">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill-tag">03 • Trí tuệ nhân tạo &amp; Xử lý tín hiệu</div>
+          <h2>Thuật toán Nhận diện 7 Thử thách Biểu cảm</h2>
+          <p>Kết hợp học ngưỡng mở mắt nền tự thích nghi (<code>_eyeOpenBaseline</code>) và hợp nhất cảm biến 2D + 3D giúp nhận diện chính xác cả trong phòng thiếu sáng.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thử thách</th>
+                <th>Tín hiệu ML Kit trích xuất</th>
+                <th>Công thức &amp; Điều kiện Xử lý Chống nhiễu</th>
+                <th>Thời gian giữ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>😄 Cười thật tươi!</strong></td>
+                <td><code class="mono">smilingProbability</code></td>
+                <td>Xác suất cười <code>&gt; 0.56</code> (hoặc <code>&gt; 0.45</code> khi bật <em>Tăng độ nhạy</em>). Đã loại bỏ mức cười mỉm trung gian để tránh chồng lấn vùng nhận diện.</td>
+                <td><span class="badge badge-amber">320 – 520 ms</span></td>
+              </tr>
+              <tr>
+                <td><strong>😐 Giữ mặt nghiêm túc!</strong></td>
+                <td><code class="mono">smile + eyes + tilt</code></td>
+                <td><code>smilingProbability &lt; 0.24</code>, góc đầu thẳng <code>|tilt| ≤ 10.5°</code> và cả hai mắt mở bình thường <code>&gt; 0.35</code>.</td>
+                <td><span class="badge badge-amber">320 – 520 ms</span></td>
+              </tr>
+              <tr>
+                <td><strong>👁️ Chớp mắt nhanh 1 cái!</strong></td>
+                <td><code class="mono">rawLeftEye, rawRightEye</code></td>
+                <td>Dùng dữ liệu thô chưa làm trễ: cả 2 mắt sập xuống đối xứng (<code>&lt; 60% _eyeOpenBaseline</code>, chênh lệch 2 mắt <code>&lt; 0.24</code>) rồi mở lại <code>&gt; 74% baseline</code> trong vòng <code>950ms</code>. Có cơ chế tự reset sau <code>1.05s</code> chống kẹt.</td>
+                <td><span class="badge badge-green">Qua ngay (1 lần)</span></td>
+              </tr>
+              <tr>
+                <td><strong>😉 Nháy mắt trái!</strong></td>
+                <td><code class="mono">userLeftEye vs userRightEye</code></td>
+                <td>Mắt trái đóng <code>&lt; 56% baseline</code>, mắt phải mở <code>≥ 50% baseline</code> (cho phép mắt phải hơi nheo tự nhiên) và độ chênh lệch <code>≥ 0.18</code>. Hỗ trợ kép cả <strong>nháy nhanh (&lt; 750ms)</strong> lẫn <strong>nháy giữ</strong>.</td>
+                <td><span class="badge badge-cyan">200 ms / Nháy nhanh</span></td>
+              </tr>
+              <tr>
+                <td><strong>😜 Nháy mắt phải!</strong></td>
+                <td><code class="mono">userRightEye vs userLeftEye</code></td>
+                <td>Đối xứng hoàn toàn với nháy mắt trái trên hệ tọa độ gương; tự động khóa báo ảo nháy mắt khi đầu đang nghiêng quá sâu (<code>&gt; 15°–22°</code>).</td>
+                <td><span class="badge badge-cyan">200 ms / Nháy nhanh</span></td>
+              </tr>
+              <tr>
+                <td><strong>↩️ Nghiêng đầu sang trái!</strong></td>
+                <td><code class="mono">2D Eye Line + 3D EulerZ</code></td>
+                <td>Hợp nhất <strong>65% góc vector nối 2 mắt</strong> + <strong>35% góc 3D <code>headEulerAngleZ</code></strong> qua bộ lọc mượt EMA, trừ đi góc bù lệch cầm máy <code>_neutralTiltBias (±3.5°)</code> đạt <code>&lt; -10.5°</code>.</td>
+                <td><span class="badge badge-cyan">260 ms</span></td>
+              </tr>
+              <tr>
+                <td><strong>↪️ Nghiêng đầu sang phải!</strong></td>
+                <td><code class="mono">2D Eye Line + 3D EulerZ</code></td>
+                <td>Tương tự nghiêng trái với góc hợp nhất đã bù lệch đạt <code>&gt; +10.5°</code> (Chế độ nhạy cao: <code>&gt; +8.5°</code>), hiển thị số độ trực tiếp lên màn hình.</td>
+                <td><span class="badge badge-cyan">260 ms</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. KIẾN TRÚC 60 FPS & TỐI ƯU ANR ================= -->
+    <section id="kien-truc">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill-tag">04 • Kiến trúc Hệ thống &amp; Tối ưu Hiệu năng</div>
+          <h2>Kiến trúc Vòng lặp Kép: 15Hz AI + 60 FPS VSync</h2>
+          <p>Giải quyết bài toán kinh điển của ứng dụng thị giác máy tính trên di động: làm sao vừa chạy AI liên tục vừa giữ giao diện mượt 60 FPS và không bao giờ treo ANR.</p>
+        </div>
+
+        <div class="pipeline">
+          <div class="pipe-step">
+            <span class="pipe-num">1</span>
+            <h4>CameraX Stream</h4>
+            <p>Thu luồng ảnh <code>NV21</code> (1-plane) từ camera trước với băng thông tối ưu.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">2</span>
+            <h4>Zero-Copy Buffer</h4>
+            <p>Truyền thẳng <code>Uint8List</code> không cấp phát lại RAM và xoay trục theo sensor.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">3</span>
+            <h4>ML Kit (~15 Hz)</h4>
+            <p>Điều tiết nhịp gọi AI mỗi <code>65ms</code> giữ luồng Java chính luôn thông thoáng.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">4</span>
+            <h4>Chuẩn hóa Gương</h4>
+            <p>Quy đổi tọa độ gương <code>1 - x/W</code>, học baseline mắt &amp; lọc nhiễu EMA.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">5</span>
+            <h4>Ticker 60 FPS</h4>
+            <p>Nội suy <code>lerpTo</code> theo VSync và vẽ thẳng lên GPU qua <code>ValueNotifier</code>.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>🛡️ Khắc phục triệt để lỗi treo ANR trên Android</h3>
+            <p>Trên Android CameraX, bước chuyển đổi ảnh YUV sang <code>NV21</code> diễn ra trên luồng chính của hệ điều hành (Java Main Thread). Đội ngũ phát triển đã tối ưu bằng 3 lớp bảo vệ:</p>
+            <ul class="feature-list">
+              <li><strong>Điều tiết nhịp AI 65ms (~15 lần/giây):</strong> Phản hồi cực nhanh trong <code>0.065s</code> nhưng giải phóng hơn 50% thời gian rảnh cho Android Main Looper xử lý cảm ứng.</li>
+              <li><strong>Zero-Copy Plane đọc trực tiếp:</strong> Không dùng <code>WriteBuffer</code> copy lại mảng byte khi ảnh Android đã ở dạng 1-plane <code>NV21</code>.</li>
+              <li><strong>Quản lý vòng đời <code>WidgetsBindingObserver</code>:</strong> Tự động đóng stream và giải phóng phần cứng camera ngay khi người dùng ẩn ứng dụng.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🚀 Nội suy Chuyển động 60 FPS Không Rebuild Widget</h3>
+            <p>Sử dụng <code>Ticker</code> kết hợp <code>ValueNotifier</code> truyền thẳng vào <code>CustomPainter(repaint: ...)</code> bên trong <code>RepaintBoundary</code>:</p>
+            <div class="code-box">
+              <pre><code>// Nội suy mượt độc lập tốc độ khung hình ở 60 FPS
+final double t = (1.0 - exp(-24.0 * dtSec)).clamp(0.0, 1.0);
+_faceOverlayNotifier.value =
+    current.lerpTo(target, t, _pulsePhase);
+
+// CameraPreview được bọc RepaintBoundary riêng -> 0 lần rebuild!</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. GAMEPLAY & LIVE SETTINGS ================= -->
+    <section id="gameplay">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill-tag">05 • Thiết kế Trò chơi &amp; UX</div>
+          <h2>Chế độ chơi, Độ khó &amp; Bảng Cài đặt Trực tiếp</h2>
+          <p>Đầy đủ các yếu tố tạo sự kịch tính của một tựa game hoàn chỉnh: mạng sống, đua thời gian, điểm thưởng chuỗi Combo, kỷ lục và phản hồi xúc giác.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">❤️</div>
+            <h3>2 Chế độ Chơi hấp dẫn</h3>
+            <ul class="feature-list">
+              <li><strong>Cổ điển (Theo mạng):</strong> Bắt đầu với số tim theo độ khó; quá giờ mỗi câu trừ 1 tim, hết tim kết thúc ván.</li>
+              <li><strong>Đua 60 giây (Time Attack):</strong> Ghi nhiều điểm nhất có thể trong 60 giây liên tục; hết giờ 1 câu tự động đổi biểu cảm mới.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🔥</div>
+            <h3>3 Độ khó &amp; Hệ thống Combo</h3>
+            <ul class="feature-list">
+              <li><strong>Dễ:</strong> 7 giây/câu • 5 mạng • Giữ 320ms.</li>
+              <li><strong>Vừa:</strong> 5 giây/câu • 3 mạng • Giữ 420ms.</li>
+              <li><strong>Khó:</strong> 3 giây/câu • 2 mạng • Giữ 520ms.</li>
+              <li><strong>Thưởng 🔥 Combo:</strong> Qua màn liên tiếp cộng thưởng từ <code>+10</code> lên tới <code>+30 điểm/câu</code> kèm rung Haptic &amp; lóe viền.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>Bảng Live Settings Thông minh</h3>
+            <ul class="feature-list">
+              <li><strong>Tự tạm dừng đồng hồ:</strong> Mở cài đặt khi đang chơi sẽ đóng băng thời gian an toàn.</li>
+              <li><strong>Tùy chỉnh toàn diện:</strong> Đổi 5 Filter AR, lật gương camera, bật/tắt HD, tăng độ nhạy ánh sáng yếu, ẩn/hiện FPS và rung Haptic.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. CẤU TRÚC CODE & HƯỚNG DẪN CHẠY NHANH ================= -->
+    <section id="cai-dat">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill-tag">06 • Triển khai &amp; Mã nguồn</div>
+          <h2>Cấu trúc Module &amp; Hướng dẫn Chạy Nhanh</h2>
+          <p>Mã nguồn được phân tách rõ ràng thành 4 module sạch trong thư mục <code>lib/</code>, không phụ thuộc đường dẫn máy cá nhân.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>📂 Kiến trúc 4 Module trong <code>lib/</code></h3>
+            <ul class="feature-list">
+              <li><strong><code>main.dart</code>:</strong> Khởi tạo Flutter Binding, cấu hình <code>MaterialApp</code> &amp; giao diện Material 3.</li>
+              <li><strong><code>expression_game_page.dart</code>:</strong> Quản lý luồng CameraX, tiền xử lý ảnh <code>NV21</code>, chạy ML Kit FaceDetector, vòng lặp VSync <code>Ticker</code> 60 FPS và logic tính điểm/mạng.</li>
+              <li><strong><code>face_filter_painter.dart</code>:</strong> Chứa cấu trúc <code>SmoothedFaceData</code> (hỗ trợ nội suy <code>lerpTo</code>) và lớp <code>FaceFilterPainter</code> dựng đồ họa vector 5 Filter AR.</li>
+              <li><strong><code>game_settings.dart</code>:</strong> Quản lý trạng thái cấu hình bất biến <code>GameSettings</code> và bảng điều khiển trượt <code>GameSettingsSheet</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🚀 Lệnh Tải, Chạy &amp; Xuất APK</h3>
+            <p>Sao chép lệnh bên dưới để tải dự án từ nhánh <code>main</code> và chạy ngay trong Android Studio hoặc Terminal:</p>
+
+            <div class="code-box">
+              <button class="copy-btn" data-copy="git clone https://github.com/sangneko/LTDD.git&#10;cd LTDD&#10;flutter pub get&#10;flutter run">Sao chép</button>
+              <pre><code>git clone https://github.com/sangneko/LTDD.git
+cd LTDD
+flutter pub get
+flutter run</code></pre>
+            </div>
+
+            <p style="margin-top: 14px;">Xuất file cài đặt độc lập <code>app-release.apk</code> tối ưu hiệu năng cao nhất:</p>
+            <div class="code-box">
+              <button class="copy-btn" data-copy="flutter build apk --release">Sao chép</button>
+              <pre><code>flutter build apk --release</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. THÀNH VIÊN NHÓM 6 ================= -->
+    <section id="nhom-6">
+      <div class="container">
+        <div class="section-head">
+          <div class="pill-tag">07 • Đội ngũ phát triển</div>
+          <h2>Thành viên Thực hiện — Nhóm 6</h2>
+          <p>Đồ án môn Lập Trình Di Động — Thiết kế, lập trình và tối ưu ứng dụng Trò chơi Tương tác Nhận diện Khuôn mặt AR.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card team-card">
+            <div class="avatar-circle">MC</div>
+            <h3>Trần Minh Chiến</h3>
+            <span class="mssv-tag mono">MSSV: 2380600235</span>
+            <p style="margin-top: 12px;">Thành viên Nhóm 6 — Lập Trình Di Động</p>
+          </div>
+
+          <div class="card team-card">
+            <div class="avatar-circle" style="border-color: var(--amber);">BD</div>
+            <h3>Nguyễn Tuấn Bảo Duy</h3>
+            <span class="mssv-tag mono">MSSV: 2380600368</span>
+            <p style="margin-top: 12px;">Thành viên Nhóm 6 — Lập Trình Di Động</p>
+          </div>
+
+          <div class="card team-card">
+            <div class="avatar-circle" style="border-color: var(--purple);">TS</div>
+            <h3>Nguyễn Thái Sang</h3>
+            <span class="mssv-tag mono">MSSV: 2380601900</span>
+            <p style="margin-top: 12px;">Thành viên Nhóm 6 — Lập Trình Di Động</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <p><strong>Thử Thách Biểu Cảm AR (AR Expression Challenge)</strong> — Đồ án Lập Trình Di Động • <strong>Nhóm 6</strong></p>
+      <p style="margin-top: 6px;">
+        Trần Minh Chiến (<code>2380600235</code>) • Nguyễn Tuấn Bảo Duy (<code>2380600368</code>) • Nguyễn Thái Sang (<code>2380601900</code>)
+      </p>
+      <p style="margin-top: 10px;">
+        <a href="https://github.com/sangneko/LTDD/tree/main" target="_blank" rel="noopener" style="color: var(--cyan); font-weight: 600;">Xem Mã nguồn Flutter (Nhánh main)</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
