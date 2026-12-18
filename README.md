@@ -1,9 +1,21 @@
 # 🎮 Thử Thách Biểu Cảm AR (AR Expression Challenge)
 
-> **Đồ án Môn học: Lập Trình Di Động**
+[![Website Thuyết Trình](https://img.shields.io/badge/%F0%9F%8C%90_XEM_WEB_GI%E1%BB%9AI_THI%E1%BB%86U_%26_DEMO_AR_60FPS-00E5FF?style=for-the-badge&logoColor=000000)](https://sangneko.github.io/LTDD/)
+[![Nhánh Web gh-pages](https://img.shields.io/badge/Branch-gh--pages_(Source_Web)-9C64FF?style=for-the-badge&logo=github)](https://github.com/sangneko/LTDD/tree/gh-pages)
+[![Flutter](https://img.shields.io/badge/Flutter-3.14+-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Google ML Kit](https://img.shields.io/badge/Google_ML_Kit-On--Device_AI-FFC400?style=for-the-badge&logo=google&logoColor=black)](https://developers.google.com/ml-kit/vision/face-detection)
+
+> **Đồ án Môn học: Lập Trình Di Động — Nhóm 6**
 > Ứng dụng trò chơi tương tác điều khiển **100% bằng biểu cảm khuôn mặt thời gian thực** trên nền tảng Android, xây dựng bằng **Flutter**, **Android CameraX** và trí tuệ nhân tạo **Google ML Kit Face Detection** xử lý trực tiếp trên thiết bị (*On-device AI* — không cần kết nối Internet, độ trễ cực thấp, hiển thị đồ họa Filter AR mượt **60 FPS**).
->
-> 🌐 **Website Giới thiệu & Mô phỏng AR Trực tuyến (Nhánh `gh-pages`):** [https://sangneko.github.io/LTDD/](https://sangneko.github.io/LTDD/)
+
+---
+
+## 🌐 Website Giới thiệu & Thuyết trình Đồ án Trực tuyến
+
+Dự án đi kèm một **Landing Page thuyết trình & mô phỏng trực tiếp 5 Filter AR + 7 Biểu cảm ở 60 FPS** ngay trên trình duyệt (được đặt tại nhánh [`gh-pages`](https://github.com/sangneko/LTDD/tree/gh-pages)):
+
+- 👉 **Truy cập Website Online:** **[https://sangneko.github.io/LTDD/](https://sangneko.github.io/LTDD/)**
+- 🌿 **Mã nguồn Website (Nhánh `gh-pages`):** **[https://github.com/sangneko/LTDD/tree/gh-pages](https://github.com/sangneko/LTDD/tree/gh-pages)**
 
 ---
 
